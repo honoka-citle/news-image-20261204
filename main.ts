@@ -1,5 +1,6 @@
 // Entry for make.fun "Sum up 4 December's world news in one image"
-// (news-image-20261204), morning edition. Node 22, standard library only.
+// (news-image-20261204), morning edition, finished in the submission
+// room's final pass. Node 22, standard library only.
 //
 // The front page is pre-drawn and shipped as entry.png beside this file:
 // a dense one-page newspaper for Friday 4 December 2026 -- 45 sourced
