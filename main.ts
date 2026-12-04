@@ -1,20 +1,22 @@
 // Entry for make.fun "Sum up 4 December's world news in one image"
-// (news-image-20261204), morning edition, finished in the submission
-// room's final pass. Node 22, standard library only.
+// (news-image-20261204), evening edition, revised in the submission
+// room's evening pass. Node 22, standard library only.
 //
 // The front page is pre-drawn and shipped as entry.png beside this file:
 // a dense one-page newspaper for Friday 4 December 2026 -- 45 sourced
 // stories in regional sections (Europe, Asia-Pacific, the Middle East,
 // the Americas, Africa, economy, science and sport), each with a source
 // and a status, a UTC timeline of the day, a dotted world map and an
-// explicit date check. Lead stories: India's Parliament passes the
-// women's quota bills, a Houthi missile's debris hits a Riyadh tower,
-// and a winter storm floods 20,000 tents in Gaza.
+// explicit date check. Lead stories: the RBI hikes to 6% in a surprise
+// 50bp move, a winter storm floods 22,500 tents in Gaza, bitcoin crashes
+// to a two-year low, and India's Parliament passes the women's quota
+// bills (Rajya Sabha 177-65). The US jobs report was still due (13:30
+// UTC) when this edition was drawn.
 //
 // This program only carries that picture to the grader's output: it reads
 // entry.png, checks it is a whole PNG inside the gate's limits, and writes
 // the exact same bytes to /output/entry.png (or $MAKEFUN_OUTPUT_DIR when
-// set, for local runs). Same input, same output, every run: the morning
+// set, for local runs). Same input, same output, every run: the evening
 // edition is deterministic by construction, with no clock, no randomness
 // and no network anywhere in the copy path.
 //
