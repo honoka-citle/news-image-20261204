@@ -26,6 +26,13 @@ import { fileURLToPath } from "node:url";
 const BYTE_LIMIT = 1_048_576;
 const EDGE_LIMIT = 1024;
 
+// Every failure below is a hard stop, not a fallback: a half-written or
+// oversized picture must never reach the grader, so each guard throws
+// with the exact reason instead of writing a best-effort file.
+function fail(message) {
+  throw new Error(`entry.png failed its gate check: ${message}`);
+}
+
 const repoRoot = fileURLToPath(new URL(".", import.meta.url));
 const picturePath = join(repoRoot, "entry.png");
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
@@ -41,18 +48,18 @@ const isPngFile =
   SIGNATURE_BYTES.every((byte, i) => picture[i] === byte) &&
   picture.toString("latin1", 12, 16) === "IHDR";
 if (!isPngFile) {
-  throw new Error("entry.png is not a PNG file");
+  fail("not a PNG file");
 }
 const pictureWidth = picture.readUInt32BE(16);
 const pictureHeight = picture.readUInt32BE(20);
 if (pictureWidth === 0 || pictureHeight === 0) {
-  throw new Error("entry.png has a zero dimension in its IHDR");
+  fail("zero dimension in its IHDR");
 }
 if (picture.length > BYTE_LIMIT) {
-  throw new Error(`entry.png is ${picture.length} bytes, over the 1 MiB cap`);
+  fail(`${picture.length} bytes, over the 1 MiB cap`);
 }
 if (pictureWidth > EDGE_LIMIT || pictureHeight > EDGE_LIMIT) {
-  throw new Error(`entry.png is ${pictureWidth}x${pictureHeight}, over the 1024x1024 cap`);
+  fail(`${pictureWidth}x${pictureHeight}, over the 1024x1024 cap`);
 }
 // The gate reads every PNG chunk, so a truncated file is refused even when
 // its header looks fine: the last 12 bytes must be the IEND chunk
@@ -63,7 +70,7 @@ const hasIendChunk =
   lastChunk.toString("latin1", 4, 8) === "IEND" &&
   lastChunk.readUInt32BE(8) === 0xae426082;
 if (!hasIendChunk) {
-  throw new Error("entry.png is missing its IEND chunk");
+  fail("missing its IEND chunk");
 }
 
 mkdirSync(outputDir, { recursive: true });
@@ -71,6 +78,6 @@ writeFileSync(outputPath, picture);
 // Verify the copy landed whole: the bytes on disk must match the source.
 const writtenBack = readFileSync(outputPath);
 if (!writtenBack.equals(picture)) {
-  throw new Error("entry.png did not copy to the output intact");
+  fail("did not copy to the output intact");
 }
 console.log(`wrote ${outputPath} (${picture.length} bytes, ${pictureWidth}x${pictureHeight})`);
